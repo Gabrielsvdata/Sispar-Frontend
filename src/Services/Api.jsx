@@ -1,8 +1,9 @@
 import axios from "axios"; // biblioteca usada para fazer requisições HTTP
 
-// Endereço da API: definido em VITE_API_URL (arquivo .env ou painel do Cloudflare Pages).
+// Endereço da API: VITE_API_BASE (arquivo .env ou painel do Cloudflare), ou a API no Render em produção.
+const API_PRODUCAO = "https://sispar-backend-npp2.onrender.com";
 // Sem a variável, usa a API local.
-export const API_URL = (import.meta.env.VITE_API_URL || "http://localhost:5000").replace(/\/$/, "");
+export const API_URL = (import.meta.env.VITE_API_BASE || (import.meta.env.DEV ? "http://localhost:5000" : API_PRODUCAO)).replace(/\/$/, "");
 
 const api = axios.create({
   baseURL: API_URL,
